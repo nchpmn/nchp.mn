@@ -22,8 +22,8 @@ body {
 body {
   background: var(--white);
   color: var(--black);
-  font-family: "Onest", Helvetica, Arial, sans-serif;
-  font-weight: 300;
+  font-family: "Poppins", Helvetica, Arial, sans-serif;
+  font-weight: 400;
   min-height: 100vh;
   display: flex;
 }
@@ -81,6 +81,8 @@ main {
 }
 
 .subtitle {
+  font-family: "Poppins", Helvetica, Arial, sans-serif;
+  font-weight: 300;
   font-size: 1.1rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -89,13 +91,17 @@ main {
 }
 
 .split.tidbits .subtitle {
+  font-family: "Syne", Helvetica, Arial, sans-serif;
+  font-weight: 600;
   font-size: 0.9rem;
   letter-spacing: 0.15em;
+  text-transform: uppercase;
   color: var(--blue);
   margin: 0 0 1rem;
 }
 
 h1 {
+  font-family: "Poppins", Helvetica, Arial, sans-serif;
   font-weight: 200;
   font-size: clamp(3rem, 10vw, 8rem);
   line-height: 1;
@@ -104,7 +110,8 @@ h1 {
 }
 
 .split.tidbits h1 {
-  font-weight: 900;
+  font-family: "Poppins", Helvetica, Arial, sans-serif;
+  font-weight: 700;
   font-size: clamp(3rem, 10vw, 7rem);
   line-height: 0.9;
   letter-spacing: -0.01em;
@@ -120,10 +127,11 @@ h1 {
 
 .split.tidbits .rule {
   background: linear-gradient(90deg, var(--red), var(--green), var(--blue));
-  margin: 0 0 1.25rem;
 }
 
 .blurb {
+  font-family: "Poppins", Helvetica, Arial, sans-serif;
+  font-weight: 400;
   font-size: clamp(1.05rem, 2vw, 1.35rem);
   color: var(--muted);
   max-width: 34rem;
@@ -137,6 +145,8 @@ h1 {
   max-width: 30rem;
   line-height: 1.4;
   margin: 0 0 2rem;
+  font-family: "Newsreader", Georgia, serif;
+  font-weight: 400;
 }
 
 footer {
@@ -148,6 +158,8 @@ footer {
 }
 
 .contact {
+  font-family: "Poppins", Helvetica, Arial, sans-serif;
+  font-weight: 300;
   margin: 2rem 0 0;
   font-size: 1rem;
   color: var(--muted);
@@ -157,6 +169,8 @@ footer {
   font-size: 0.85rem;
   color: var(--white);
   opacity: 0.7;
+  font-family: "Poppins", Helvetica, Arial, sans-serif;
+  font-weight: 300;
 }
 
 a {
