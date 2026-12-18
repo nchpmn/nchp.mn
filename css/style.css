@@ -87,10 +87,9 @@ h1 {
 
 .split.tidbits h1 {
   font-weight: 700;
-  font-size: clamp(3.25rem, 6.5vw, 8.5rem);
+  font-size: clamp(3.25rem, 7vw, 8.5rem);
   font-kerning: normal;
   line-height: 0.9;
-  letter-spacing: -0.02em;
   margin: 0 0 1.25rem;
   color: var(--blue);
 }
@@ -98,7 +97,7 @@ h1 {
 .subtitle {
   font-family: "Poppins", Helvetica, Arial, sans-serif;
   font-weight: 400;
-  font-size: 1rem;
+  font-size: 1.35rem;
   line-height: 1.4;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -108,11 +107,12 @@ h1 {
 }
 
 .split.tidbits .subtitle {
-  font-family: "Syne", Helvetica, Arial, sans-serif;
-  font-weight: 600;
-  font-size: 1.05rem;
+  font-family: "Newsreader", Helvetica, Arial, sans-serif;
+  font-weight: 100;
+  font-style:italic;
+  font-size: 1.65rem;
   line-height: 1.4;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.05em;
   text-transform: none;
   color: var(--white);
   margin: 0 0 1.5rem;
@@ -150,14 +150,6 @@ h1 {
   font-weight: 400;
 }
 
-footer {
-  padding: 1.5rem;
-  text-align: center;
-  font-size: 0.8rem;
-  color: var(--muted);
-  border-top: 1px solid #e6e6e6;
-}
-
 .contact {
   font-family: "Poppins", Helvetica, Arial, sans-serif;
   font-weight: 300;
@@ -166,6 +158,10 @@ footer {
   line-height: 1.5;
   color: var(--muted);
   align-self: start;
+}
+
+.contact a {
+  font-weight:500;
 }
 
 .split.tidbits .contact {
@@ -179,7 +175,20 @@ a {
 
 .split.tidbits a {
   color: var(--blue);
+  text-decoration: none;;
 }
 
-.email-link {
-  text-decoration
+.portfolio-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.arrow-icon {
+  display: block;
+  transition: transform 0.2s ease;
+}
+
+.portfolio-link:hover .arrow-icon {
+  transform: translateX(4px);
+}
