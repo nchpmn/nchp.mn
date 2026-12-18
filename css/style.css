@@ -119,7 +119,7 @@ h1 {
 }
 
 .split.tidbits .rule {
-  background: linear-gradient(90deg, var(--orange), var(--yellow), var(--green));
+  background: linear-gradient(90deg, var(--red), var(--green), var(--blue));
   margin: 0 0 1.25rem;
 }
 
