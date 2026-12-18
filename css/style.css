@@ -80,6 +80,25 @@ main {
     radial-gradient(circle at 30% 80%, rgba(232, 85, 69, 0.1) 0%, transparent 40%);
 }
 
+h1 {
+  font-family: "Poppins", Helvetica, Arial, sans-serif;
+  font-weight: 200;
+  font-size: clamp(3rem, 10vw, 6.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  margin: 0 0 1rem;
+}
+
+.split.tidbits h1 {
+  font-family: "Poppins", Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  font-size: clamp(3rem, 10vw, 8rem);
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.5rem;
+  color: var(--blue);
+}
+
 .subtitle {
   font-family: "Poppins", Helvetica, Arial, sans-serif;
   font-weight: 300;
@@ -93,29 +112,11 @@ main {
 .split.tidbits .subtitle {
   font-family: "Syne", Helvetica, Arial, sans-serif;
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 1.2rem;
   letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--blue);
+  text-transform: none;
+  color: var(--white);
   margin: 0 0 1rem;
-}
-
-h1 {
-  font-family: "Poppins", Helvetica, Arial, sans-serif;
-  font-weight: 200;
-  font-size: clamp(3rem, 10vw, 8rem);
-  line-height: 1;
-  letter-spacing: -0.02em;
-  margin: 0 0 1rem;
-}
-
-.split.tidbits h1 {
-  font-family: "Poppins", Helvetica, Arial, sans-serif;
-  font-weight: 700;
-  font-size: clamp(3rem, 10vw, 7rem);
-  line-height: 0.9;
-  letter-spacing: -0.01em;
-  margin: 0 0 0.5rem;
 }
 
 .rule {
