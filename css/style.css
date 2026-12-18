@@ -22,7 +22,12 @@ body {
   font-weight: 300;
   min-height: 100vh;
   display: flex;
-  flex-direction: column;
+}
+
+.splash {
+  width: 100%;
+  height: 100vh;
+  display: flex;
 }
 
 main {
@@ -36,12 +41,54 @@ main {
   padding: 4rem 1.5rem;
 }
 
+.split {
+  width: 50%;
+  height: 100%;
+  padding: 4rem 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.split.nathan {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.split.tidbits {
+  background: #0d0d0d;
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+}
+
+.split.tidbits::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: 
+    radial-gradient(circle at 20% 30%, rgba(55, 166, 214, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(252, 230, 68, 0.12) 0%, transparent 50%),
+    radial-gradient(circle at 60% 40%, rgba(155, 197, 61, 0.1) 0%, transparent 40%),
+    radial-gradient(circle at 30% 80%, rgba(232, 85, 69, 0.1) 0%, transparent 40%);
+}
+
 .eyebrow {
   font-size: 1.1rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--accent);
   margin: 0 0 1.5rem;
+}
+
+.split.tidbits .eyebrow {
+  font-size: 0.9rem;
+  letter-spacing: 0.15em;
+  color: #e85545;
+  margin: 0 0 1rem;
 }
 
 h1 {
@@ -52,11 +99,24 @@ h1 {
   margin: 0 0 1rem;
 }
 
+.split.tidbits h1 {
+  font-weight: 900;
+  font-size: clamp(3rem, 10vw, 7rem);
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.5rem;
+}
+
 .rule {
   width: 4rem;
   height: 3px;
   background: var(--accent);
   margin: 0 0 1.75rem;
+}
+
+.split.tidbits .rule {
+  background: linear-gradient(90deg, #fa8535, #fce644, #9bc53d);
+  margin: 0 0 1.25rem;
 }
 
 .blurb {
@@ -65,6 +125,14 @@ h1 {
   max-width: 34rem;
   line-height: 1.6;
   margin: 0;
+}
+
+.split.tidbits .blurb {
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  color: #ffffff;
+  max-width: 30rem;
+  line-height: 1.4;
+  margin: 0 0 2rem;
 }
 
 footer {
@@ -79,6 +147,12 @@ footer {
   margin: 2rem 0 0;
   font-size: 1rem;
   color: var(--muted);
+}
+
+.split.tidbits .contact {
+  font-size: 0.85rem;
+  color: #ffffff;
+  opacity: 0.7;
 }
 
 a {
@@ -101,4 +175,16 @@ a {
 .email-link:focus-visible {
   color: var(--fg);
   border-color: var(--fg);
+}
+
+@media (max-width: 768px) {
+  .splash {
+    flex-direction: column;
+  }
+  
+  .split {
+    width: 100%;
+    height: 50vh;
+    padding: 2rem 1.5rem;
+  }
 }
