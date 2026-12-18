@@ -1,5 +1,5 @@
 :root {
-  --white: #ffffff;
+  --white: #f8f8f8;
   --black: #000000;
   --muted: #5a5a5a;
   --orange: #fa8535;
@@ -25,33 +25,32 @@ body {
   font-family: "Poppins", Helvetica, Arial, sans-serif;
   font-weight: 400;
   min-height: 100vh;
-  display: flex;
 }
 
 .splash {
   width: 100%;
-  height: 100vh;
-  display: flex;
-}
-
-main {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  width: 100%;
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 4rem 1.5rem;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
 }
 
 .split {
-  width: 50%;
-  height: 100%;
-  padding: 4rem 3rem;
+  padding: 4rem 4.5rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 38rem;
+  display: grid;
+  grid-template-rows: minmax(11rem, auto) auto auto auto;
+  align-items: end;
 }
 
 .split.nathan {
@@ -60,74 +59,75 @@ main {
 }
 
 .split.tidbits {
-  background: #0d0d0d;
+  background: #0a0a0f;
   color: var(--white);
-  position: relative;
-  overflow: hidden;
 }
 
 .split.tidbits::before {
-  content: '';
+  content: "";
   position: absolute;
-  top: -50%;
-  right: -50%;
-  width: 200%;
-  height: 200%;
+  inset: -25%;
   background:
-    radial-gradient(circle at 20% 30%, rgba(55, 166, 214, 0.15) 0%, transparent 50%),
-    radial-gradient(circle at 80% 70%, rgba(252, 230, 68, 0.12) 0%, transparent 50%),
-    radial-gradient(circle at 60% 40%, rgba(155, 197, 61, 0.1) 0%, transparent 40%),
-    radial-gradient(circle at 30% 80%, rgba(232, 85, 69, 0.1) 0%, transparent 40%);
+    radial-gradient(circle at 22% 28%, rgba(55, 166, 214, 0.55) 0%, transparent 45%),
+    radial-gradient(circle at 82% 72%, rgba(252, 230, 68, 0.42) 0%, transparent 48%),
+    radial-gradient(circle at 68% 30%, rgba(155, 197, 61, 0.35) 0%, transparent 42%),
+    radial-gradient(circle at 28% 82%, rgba(232, 85, 69, 0.48) 0%, transparent 46%);
+  filter: blur(28px);
+  pointer-events: none;
 }
 
 h1 {
   font-family: "Poppins", Helvetica, Arial, sans-serif;
   font-weight: 200;
-  font-size: clamp(3rem, 10vw, 6.5rem);
+  font-size: clamp(3rem, 5.5vw, 7rem);
   line-height: 0.9;
-  letter-spacing: -0.01em;
-  margin: 0 0 1rem;
+  letter-spacing: -0.02em;
+  margin: 0 0 1.25rem;
 }
 
 .split.tidbits h1 {
-  font-family: "Poppins", Helvetica, Arial, sans-serif;
   font-weight: 700;
-  font-size: clamp(3rem, 10vw, 8rem);
+  font-size: clamp(3.25rem, 6.5vw, 8.5rem);
+  font-kerning: normal;
   line-height: 0.9;
-  letter-spacing: -0.01em;
-  margin: 0 0 0.5rem;
+  letter-spacing: -0.02em;
+  margin: 0 0 1.25rem;
   color: var(--blue);
 }
 
 .subtitle {
   font-family: "Poppins", Helvetica, Arial, sans-serif;
-  font-weight: 300;
-  font-size: 1.1rem;
-  letter-spacing: 0.12em;
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--orange);
   margin: 0 0 1.5rem;
+  align-self: start;
 }
 
 .split.tidbits .subtitle {
   font-family: "Syne", Helvetica, Arial, sans-serif;
   font-weight: 600;
-  font-size: 1.2rem;
-  letter-spacing: 0.15em;
+  font-size: 1.05rem;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
   text-transform: none;
   color: var(--white);
-  margin: 0 0 1rem;
+  margin: 0 0 1.5rem;
 }
 
 .rule {
   width: 4rem;
   height: 3px;
   background: var(--orange);
-  margin: 0 0 1.75rem;
+  margin: 0 0 2rem;
+  align-self: start;
 }
 
 .split.tidbits .rule {
-  background: linear-gradient(90deg, var(--red), var(--green), var(--blue));
+  background: linear-gradient(90deg, var(--red), var(--yellow), var(--green), var(--blue));
 }
 
 .blurb {
@@ -161,17 +161,16 @@ footer {
 .contact {
   font-family: "Poppins", Helvetica, Arial, sans-serif;
   font-weight: 300;
-  margin: 2rem 0 0;
+  margin: 0;
   font-size: 1rem;
+  line-height: 1.5;
   color: var(--muted);
+  align-self: start;
 }
 
 .split.tidbits .contact {
-  font-size: 0.85rem;
-  color: var(--white);
-  opacity: 0.7;
-  font-family: "Poppins", Helvetica, Arial, sans-serif;
-  font-weight: 300;
+  color: rgba(248, 248, 248, 0.9);
+  font-weight: 400;
 }
 
 a {
@@ -183,35 +182,4 @@ a {
 }
 
 .email-link {
-  text-decoration: none;
-  border-bottom: 2px solid var(--orange);
-  padding-bottom: 0.1rem;
-  visibility: hidden;
-  transition: color 0.2s ease, border-color 0.2s ease;
-}
-
-.split.tidbits .email-link {
-  border-bottom-color: var(--blue);
-}
-
-.email-link.revealed {
-  visibility: visible;
-}
-
-.email-link:hover,
-.email-link:focus-visible {
-  color: var(--black);
-  border-color: var(--black);
-}
-
-@media (max-width: 768px) {
-  .splash {
-    flex-direction: column;
-  }
-
-  .split {
-    width: 100%;
-    height: 50vh;
-    padding: 2rem 1.5rem;
-  }
-}
+  text-decoration
