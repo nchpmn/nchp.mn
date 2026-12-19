@@ -271,6 +271,10 @@ a {
   color: var(--orange);
 }
 
+.nathan-section {
+  border-left: 24px solid var(--orange);
+}
+
 .nathan-section h2 {
   margin: 0 0 1.25rem;
   font-family: "Poppins", Helvetica, Arial, sans-serif;
@@ -449,5 +453,11 @@ a {
   .morsels-grid {
     grid-template-columns: 1fr;
     gap: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .nathan-section {
+    border-left-width: 12px;
   }
 }
