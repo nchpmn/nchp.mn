@@ -185,7 +185,14 @@ section header { margin-bottom: 3rem; }
   border-image: var(--smpte-v) 1;
 }
 #tidbits .wordmark { font-size: clamp(2.75rem, 5.5vw, 4.75rem); margin-bottom: 0.75rem; }
-
+.wordmark .tidbits-dot {
+  display: inline-block;
+  height: 0.325em;
+  width: auto;
+  vertical-align: baseline;
+  margin-left: 0.02em;
+  transform: translateY(0.02em);
+}
 /* Embeds & morsels */
 .embed {
   position: relative;
