@@ -1,6 +1,3 @@
-/* ==========================================================================
-   1. Variables / Tokens
-   ========================================================================== */
 :root {
   --white: #f8f8f8;
   --black: #000000;
@@ -10,492 +7,245 @@
   --yellow: #fce644;
   --green: #9bc53d;
   --red: #e85545;
+  --stripe: 24px;
+  --stripe-mobile: calc(var(--stripe) / 2);
+  --smpte-v: linear-gradient(
+    to bottom,
+    var(--yellow) 0% 22%,
+    var(--blue) 22% 44%,
+    var(--green) 44% 65%,
+    var(--red) 65% 84%,
+    var(--orange) 84% 100%
+  );
   --grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-  --stripe-width: 24px;
-  --stripe-width-mobile: calc(var(--stripe-width) / 2);
 }
 
-/* ==========================================================================
-   2. Reset & Base
-   ========================================================================== */
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-html,
-body {
-  margin: 0;
-  min-height: 100%;
-  overflow-x: hidden;
-}
-
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+html, body { margin: 0; min-height: 100%; overflow-x: hidden; }
 body {
   background: var(--white);
   color: var(--black);
   font-family: "Poppins", Helvetica, Arial, sans-serif;
-  font-weight: 400;
-  min-height: 100vh;
+  line-height: 1.5;
 }
 
-/* ==========================================================================
-   3. Typography & Brand Marks
-   ========================================================================== */
+/* Shared type & accents */
+a { color: var(--orange); text-decoration: none; }
 h1 {
-  font-family: "Poppins", Helvetica, Arial, sans-serif;
+  margin: 0 0 1.25rem;
   font-weight: 200;
   font-size: clamp(2.75rem, 5.5vw, 7rem);
   line-height: 0.9;
   letter-spacing: -0.02em;
-  margin: 0 0 1.25rem;
 }
-
-.tidbits-wordmark {
-  font-family: "Poppins", Helvetica, Arial, sans-serif;
+.wordmark {
+  margin: 0 0 1.25rem;
   font-weight: 700;
-  font-kerning: normal;
   line-height: 0.9;
   letter-spacing: -0.02em;
   color: var(--blue);
-  margin: 0 0 1.25rem;
 }
-
 .subtitle {
-  font-family: "Poppins", Helvetica, Arial, sans-serif;
-  font-weight: 400;
+  margin: 0 0 1.5rem;
   font-size: clamp(1rem, 1.5vw, 1.35rem);
-  line-height: 1.4;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--orange);
-  margin: 0 0 1.5rem;
   align-self: start;
 }
-
 .eyebrow {
+  margin: 0 0 0.75rem;
   font-size: 0.85rem;
-  font-weight: 400;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  margin: 0 0 0.75rem;
   color: var(--orange);
 }
-
 .rule {
   width: 4rem;
   height: 3px;
+  margin: 0 0 2rem;
   background: var(--orange);
-  margin: 0 0 2rem;
   align-self: start;
 }
+.blurb { margin: 0 0 1.5rem; max-width: 34rem; font-weight: 300; font-size: clamp(1.1rem, 2vw, 1.4rem); }
+.body-copy { margin: 0 0 2rem; max-width: 34rem; color: var(--muted); line-height: 1.7; }
 
-.blurb {
-  font-family: "Poppins", Helvetica, Arial, sans-serif;
-  font-weight: 300;
-  font-size: clamp(1.1rem, 2vw, 1.4rem);
-  color: var(--black);
-  max-width: 34rem;
-  line-height: 1.55;
-  margin: 0 0 1.5rem;
-}
-
-.body-copy {
-  font-size: 1rem;
-  line-height: 1.7;
-  color: var(--muted);
-  max-width: 34rem;
-  margin: 0 0 2rem;
-}
-
-/* ==========================================================================
-   4. Links & Interactive Controls
-   ========================================================================== */
-a {
-  color: var(--orange);
-  text-decoration: none;
-}
-
-.contact {
-  font-family: "Poppins", Helvetica, Arial, sans-serif;
-  font-weight: 400;
-  margin: 0;
-  font-size: 1rem;
-  line-height: 1.5;
-  color: var(--muted);
-  align-self: start;
-}
-
-.contact a {
-  font-weight: 500;
-}
-
-.scroll-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  color: var(--orange);
-  font-weight: 500;
-  width: fit-content;
-}
-
-.arrow-icon {
-  display: block;
-  transition: transform 0.2s ease;
-}
-
-.scroll-link:hover .arrow-down,
-.scroll-link:focus-visible .arrow-down {
-  transform: translateY(4px);
-}
+.contact { color: var(--muted); align-self: start; overflow-wrap: anywhere; }
+.contact a { font-weight: 500; }
+.scroll-link { display: inline-flex; align-items: center; gap: 0.55rem; width: fit-content; font-weight: 500; }
+.arrow-icon { display: block; transition: transform 0.2s ease; }
+.scroll-link:hover .arrow-down, .scroll-link:focus-visible .arrow-down { transform: translateY(4px); }
 
 .email-link {
-  text-decoration: none;
-  border-bottom: 2px solid var(--orange);
-  padding-bottom: 0.1rem;
   visibility: hidden;
+  padding-bottom: 0.1rem;
+  border-bottom: 2px solid var(--orange);
   transition: color 0.2s ease, border-color 0.2s ease;
 }
+.email-link.revealed { visibility: visible; }
+.email-link:hover, .email-link:focus-visible { color: var(--black); border-color: var(--black); }
 
-.email-link.revealed {
-  visibility: visible;
-}
-
-.email-link:hover,
-.email-link:focus-visible {
-  color: var(--black);
-  border-color: var(--black);
-}
-
-/* ==========================================================================
-   5. Splash Layout
-   ========================================================================== */
+/* Splash */
 .splash {
-  width: 100%;
-  min-height: 100vh;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-height: 100vh;
 }
-
-.split {
-  min-width: 0;
-  padding: 4rem 4.5rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  position: relative;
-  overflow: hidden;
-}
-
-main {
+.splash > main {
   position: relative;
   z-index: 2;
-  width: 100%;
-  max-width: 38rem;
+  min-width: 0;
+  padding: 4rem 4.5rem;
   display: grid;
   grid-template-rows: minmax(11rem, auto) auto auto auto;
+  align-content: center;
   align-items: end;
+  overflow: hidden;
 }
+.splash > .nathan { background: var(--white); color: var(--black); }
+.splash > .tidbits .wordmark { font-size: clamp(3rem, 7vw, 8.5rem); }
 
-.split.nathan {
-  background: var(--white);
-  color: var(--black);
-}
-
-.split.tidbits .tidbits-wordmark {
-  font-size: clamp(3rem, 7vw, 8.5rem);
-}
-
-/* ==========================================================================
-   6. Content Sections (Shared)
-   ========================================================================== */
-.content-section {
-  width: 100%;
+/* Sections */
+section {
   min-height: 100vh;
   padding: 6rem 4.5rem;
   display: flex;
   align-items: center;
-}
-
-.section-inner {
   position: relative;
-  z-index: 2;
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  min-width: 0;
 }
+section > div { position: relative; z-index: 2; width: 100%; max-width: 1200px; margin: 0 auto; min-width: 0; }
+section header { margin-bottom: 3rem; }
 
-.section-header {
-  margin-bottom: 3rem;
+#nathan {
+  border-left: var(--stripe) solid var(--orange);
 }
-
-.section-contact {
-  font-size: 1.05rem;
-  overflow-wrap: anywhere;
-}
-
-/* ==========================================================================
-   7. Nathan Section
-   ========================================================================== */
-.nathan-section {
-  border-left: var(--stripe-width) solid var(--orange);
-}
-
-.nathan-section h2 {
+#nathan h2 {
   margin: 0 0 1.25rem;
-  font-family: "Poppins", Helvetica, Arial, sans-serif;
   font-weight: 200;
   font-size: clamp(2.25rem, 4.5vw, 3.75rem);
   line-height: 1.05;
   letter-spacing: -0.02em;
-  color: var(--black);
 }
-
-.nathan-grid {
+.reel-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
   gap: 3.5rem;
   align-items: center;
 }
 
-.bio-col,
-.reel-col {
-  min-width: 0;
-}
-
-/* ==========================================================================
-   8. Tidbits Surfaces, Branding & Grid
-   ========================================================================== */
-.split.tidbits,
-.tidbits-section {
+/* Tidbits surface (splash pane + section) */
+:is(.splash > .tidbits, #tidbits) {
   background: #0a0a0f;
   color: var(--white);
-  position: relative;
   overflow: hidden;
 }
-
-.tidbits-section {
-  border-right: var(--stripe-width) solid transparent;
-  border-image: linear-gradient(
-      to bottom,
-      var(--yellow) 0% 22%,
-      var(--blue) 22% 44%,
-      var(--green) 44% 65%,
-      var(--red) 65% 84%,
-      var(--orange) 84% 100%
-    )
-    1;
-}
-
-.split.tidbits::before,
-.tidbits-section::before {
+:is(.splash > .tidbits, #tidbits)::before {
   content: "";
   position: absolute;
   inset: -25%;
   z-index: 0;
+  pointer-events: none;
+  filter: blur(28px);
   background:
     radial-gradient(circle at 22% 28%, rgba(55, 166, 214, 0.55) 0%, transparent 45%),
     radial-gradient(circle at 82% 72%, rgba(252, 230, 68, 0.42) 0%, transparent 48%),
     radial-gradient(circle at 68% 30%, rgba(155, 197, 61, 0.35) 0%, transparent 42%),
     radial-gradient(circle at 28% 82%, rgba(232, 85, 69, 0.48) 0%, transparent 46%);
-  filter: blur(28px);
-  pointer-events: none;
 }
-
-.tidbits-section::before {
-  opacity: 0.45;
-}
-
-.split.tidbits::after,
-.tidbits-section::after {
+#tidbits::before { opacity: 0.45; }
+:is(.splash > .tidbits, #tidbits)::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 1;
-  background-image: var(--grain);
-  background-repeat: repeat;
-  background-size: 180px 180px;
+  pointer-events: none;
+  background: var(--grain) repeat 0 0 / 180px 180px;
   filter: grayscale();
   opacity: 0.3;
   mix-blend-mode: overlay;
-  pointer-events: none;
 }
-
-.split.tidbits a,
-.tidbits-section a,
-.split.tidbits .scroll-link {
-  color: var(--blue);
-}
-
-.split.tidbits .rule,
-.tidbits-section .rule {
+:is(.splash > .tidbits, #tidbits) :is(a, .scroll-link) { color: var(--blue); }
+:is(.splash > .tidbits, #tidbits) .rule {
   background: linear-gradient(90deg, var(--red), var(--yellow), var(--green), var(--blue));
 }
-
-.split.tidbits .subtitle,
-.tidbits-tagline {
+:is(.splash > .tidbits .subtitle, #tidbits .tagline) {
+  margin: 0 0 1.5rem;
   font-family: "Newsreader", Georgia, serif;
   font-weight: 100;
   font-style: italic;
   font-size: clamp(1.25rem, 2vw, 1.65rem);
-  line-height: 1.4;
   letter-spacing: 0.04em;
   text-transform: none;
   color: var(--white);
-  margin: 0 0 1.5rem;
 }
 
-.tidbits-section .tidbits-section-mark {
-  font-size: clamp(2.75rem, 5.5vw, 4.75rem);
-  margin: 0 0 0.75rem;
+#tidbits {
+  border-right: var(--stripe) solid transparent;
+  border-image: var(--smpte-v) 1;
 }
+#tidbits .wordmark { font-size: clamp(2.75rem, 5.5vw, 4.75rem); margin-bottom: 0.75rem; }
 
-.morsels-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2rem;
-}
-
-.morsel-card {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.morsel-thumb {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: rgba(248, 248, 248, 0.55);
-  margin-bottom: 1rem;
-}
-
-.morsel-card h3 {
-  margin: 0 0 0.4rem;
-  font-size: 1.15rem;
-  font-weight: 600;
-  color: var(--white);
-}
-
-.morsel-card p {
-  margin: 0;
-  font-size: 0.95rem;
-  line-height: 1.5;
-  color: rgba(248, 248, 248, 0.72);
-}
-
-/* ==========================================================================
-   9. Video Embeds
-   ========================================================================== */
-.video-embed {
+/* Embeds & morsels */
+.embed {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
   border-radius: 6px;
   overflow: hidden;
-  background: #e9e9e9;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-}
-
-.tidbits-section .video-embed {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-}
-
-.video-embed iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-
-.video-placeholder {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 1rem;
   font-size: 0.9rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  background: #e9e9e9;
   color: var(--muted);
-  text-align: center;
-  padding: 1rem;
+  border: 1px solid rgba(0, 0, 0, 0.08);
 }
-
-.tidbits-section .video-placeholder {
+#tidbits .embed {
+  background: rgba(255, 255, 255, 0.05);
   color: rgba(248, 248, 248, 0.65);
+  border-color: rgba(255, 255, 255, 0.14);
 }
+.embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.sizzler { margin-bottom: 3rem; }
 
-.sizzler-embed {
-  margin-bottom: 3rem;
+.morsels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
 }
+.morsels article { min-width: 0; }
+.morsels .thumb {
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(248, 248, 248, 0.55);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.morsels h3 { margin: 0 0 0.4rem; font-size: 1.15rem; font-weight: 600; color: var(--white); }
+.morsels p { margin: 0; font-size: 0.95rem; color: rgba(248, 248, 248, 0.72); }
 
-/* ==========================================================================
-   10. Responsive Breakpoints
-   ========================================================================== */
+/* Responsive */
 @media (max-width: 960px) {
-  .nathan-grid {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-  }
-
-  .morsels-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  .reel-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+  .morsels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 768px) {
-  .splash {
-    grid-template-columns: 1fr;
-    min-height: auto;
-  }
-
-  .split {
-    min-height: 50vh;
-    padding: 3.5rem 1.5rem;
-  }
-
-  main {
-    grid-template-rows: auto auto auto auto;
-  }
-
-  .content-section {
-    min-height: auto;
-    padding: 4rem 1.5rem;
-    align-items: flex-start;
-  }
-
-  .section-header {
-    margin-bottom: 2rem;
-  }
-
-  .nathan-section {
-    border-left-width: var(--stripe-width-mobile);
-  }
-
-  .tidbits-section {
-    border-right-width: var(--stripe-width-mobile);
-  }
-
-  .sizzler-embed {
-    margin-bottom: 2rem;
-  }
-
-  .morsels-grid {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
+  .splash { grid-template-columns: 1fr; min-height: auto; }
+  .splash > main { min-height: 50vh; padding: 3.5rem 1.5rem; grid-template-rows: auto auto auto auto; }
+  section { min-height: auto; padding: 4rem 1.5rem; align-items: flex-start; }
+  section header, .sizzler { margin-bottom: 2rem; }
+  #nathan { border-left-width: var(--stripe-mobile); }
+  #tidbits { border-right-width: var(--stripe-mobile); }
+  .morsels { grid-template-columns: 1fr; }
 }
