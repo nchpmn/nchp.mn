@@ -103,6 +103,10 @@ h1 {
   align-items: end;
   overflow: hidden;
 }
+.splash > main > * {
+  position: relative;
+  z-index: 2;
+}
 .splash > .nathan { background: var(--white); color: var(--black); }
 .splash > .tidbits .wordmark { font-size: clamp(3rem, 7vw, 8.5rem); }
 
