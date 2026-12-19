@@ -11,6 +11,8 @@
   --green: #9bc53d;
   --red: #e85545;
   --grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  --stripe-width: 24px;
+  --stripe-width-mobile: calc(var(--stripe-width)/2);
 }
 
 /* ==========================================================================
@@ -239,7 +241,7 @@ main {
    7. Nathan Section
    ========================================================================== */
 .nathan-section {
-  border-left: 24px solid var(--orange);
+  border-left: var(--stripe-width) solid var(--orange);
 }
 
 .nathan-section h2 {
@@ -273,6 +275,19 @@ main {
   color: var(--white);
   position: relative;
   overflow: hidden;
+}
+
+.tidbits-section {
+    border-right: var(--stripe-width) solid transparent;
+    border-image: linear-gradient(
+          to bottom,
+          var(--yellow) 0% 22%,
+          var(--blue) 22% 44%,
+          var(--green) 44% 65%,
+          var(--red) 65% 84%,
+          var(--orange) 84% 100%
+  )
+  1;
 }
 
 .split.tidbits::before,
@@ -468,7 +483,11 @@ main {
   }
 
   .nathan-section {
-    border-left-width: 12px;
+    border-left-width: var(--stripe-width-mobile);
+  }
+
+  .tidbits-section {
+    border-right-width: var(--stripe-width-mobile);
   }
 
   .sizzler-embed {
