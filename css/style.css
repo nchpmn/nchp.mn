@@ -1,3 +1,6 @@
+/* ==========================================================================
+   1. Variables / Tokens
+   ========================================================================== */
 :root {
   --white: #f8f8f8;
   --black: #000000;
@@ -10,6 +13,9 @@
   --grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
 }
 
+/* ==========================================================================
+   2. Reset & Base
+   ========================================================================== */
 * {
   box-sizing: border-box;
 }
@@ -33,6 +39,137 @@ body {
   min-height: 100vh;
 }
 
+/* ==========================================================================
+   3. Typography & Brand Marks
+   ========================================================================== */
+h1 {
+  font-family: "Poppins", Helvetica, Arial, sans-serif;
+  font-weight: 200;
+  font-size: clamp(2.75rem, 5.5vw, 7rem);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  margin: 0 0 1.25rem;
+}
+
+.tidbits-wordmark {
+  font-family: "Poppins", Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  font-kerning: normal;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  color: var(--blue);
+  margin: 0 0 1.25rem;
+}
+
+.subtitle {
+  font-family: "Poppins", Helvetica, Arial, sans-serif;
+  font-weight: 400;
+  font-size: clamp(1rem, 1.5vw, 1.35rem);
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin: 0 0 1.5rem;
+  align-self: start;
+}
+
+.eyebrow {
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin: 0 0 0.75rem;
+  color: var(--orange);
+}
+
+.rule {
+  width: 4rem;
+  height: 3px;
+  background: var(--orange);
+  margin: 0 0 2rem;
+  align-self: start;
+}
+
+.blurb {
+  font-family: "Poppins", Helvetica, Arial, sans-serif;
+  font-weight: 300;
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  color: var(--black);
+  max-width: 34rem;
+  line-height: 1.55;
+  margin: 0 0 1.5rem;
+}
+
+.body-copy {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--muted);
+  max-width: 34rem;
+  margin: 0 0 2rem;
+}
+
+/* ==========================================================================
+   4. Links & Interactive Controls
+   ========================================================================== */
+a {
+  color: var(--orange);
+  text-decoration: none;
+}
+
+.contact {
+  font-family: "Poppins", Helvetica, Arial, sans-serif;
+  font-weight: 400;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--muted);
+  align-self: start;
+}
+
+.contact a {
+  font-weight: 500;
+}
+
+.scroll-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--orange);
+  font-weight: 500;
+  width: fit-content;
+}
+
+.arrow-icon {
+  display: block;
+  transition: transform 0.2s ease;
+}
+
+.scroll-link:hover .arrow-down,
+.scroll-link:focus-visible .arrow-down {
+  transform: translateY(4px);
+}
+
+.email-link {
+  text-decoration: none;
+  border-bottom: 2px solid var(--orange);
+  padding-bottom: 0.1rem;
+  visibility: hidden;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.email-link.revealed {
+  visibility: visible;
+}
+
+.email-link:hover,
+.email-link:focus-visible {
+  color: var(--black);
+  border-color: var(--black);
+}
+
+/* ==========================================================================
+   5. Splash Layout
+   ========================================================================== */
 .splash {
   width: 100%;
   min-height: 100vh;
@@ -65,6 +202,71 @@ main {
   color: var(--black);
 }
 
+.split.tidbits .tidbits-wordmark {
+  font-size: clamp(3rem, 7vw, 8.5rem);
+}
+
+/* ==========================================================================
+   6. Content Sections (Shared)
+   ========================================================================== */
+.content-section {
+  width: 100%;
+  min-height: 100vh;
+  padding: 6rem 4.5rem;
+  display: flex;
+  align-items: center;
+}
+
+.section-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  min-width: 0;
+}
+
+.section-header {
+  margin-bottom: 3rem;
+}
+
+.section-contact {
+  font-size: 1.05rem;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================================================
+   7. Nathan Section
+   ========================================================================== */
+.nathan-section {
+  border-left: 24px solid var(--orange);
+}
+
+.nathan-section h2 {
+  margin: 0 0 1.25rem;
+  font-family: "Poppins", Helvetica, Arial, sans-serif;
+  font-weight: 200;
+  font-size: clamp(2.25rem, 4.5vw, 3.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--black);
+}
+
+.nathan-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.bio-col,
+.reel-col {
+  min-width: 0;
+}
+
+/* ==========================================================================
+   8. Tidbits Surfaces, Branding & Grid
+   ========================================================================== */
 .split.tidbits,
 .tidbits-section {
   background: #0a0a0f;
@@ -92,7 +294,6 @@ main {
   opacity: 0.45;
 }
 
-/* Film grain / dither overlay */
 .split.tidbits::after,
 .tidbits-section::after {
   content: "";
@@ -108,45 +309,15 @@ main {
   pointer-events: none;
 }
 
-h1 {
-  font-family: "Poppins", Helvetica, Arial, sans-serif;
-  font-weight: 200;
-  font-size: clamp(2.75rem, 5.5vw, 7rem);
-  line-height: 0.9;
-  letter-spacing: -0.02em;
-  margin: 0 0 1.25rem;
-}
-
-/* Shared Tidbits brand mark */
-.tidbits-wordmark {
-  font-family: "Poppins", Helvetica, Arial, sans-serif;
-  font-weight: 700;
-  font-kerning: normal;
-  line-height: 0.9;
-  letter-spacing: -0.02em;
+.split.tidbits a,
+.tidbits-section a,
+.split.tidbits .scroll-link {
   color: var(--blue);
-  margin: 0 0 1.25rem;
 }
 
-.split.tidbits .tidbits-wordmark {
-  font-size: clamp(3rem, 7vw, 8.5rem);
-}
-
-.tidbits-section .tidbits-section-mark {
-  font-size: clamp(2.75rem, 5.5vw, 4.75rem);
-  margin: 0 0 0.75rem;
-}
-
-.subtitle {
-  font-family: "Poppins", Helvetica, Arial, sans-serif;
-  font-weight: 400;
-  font-size: clamp(1rem, 1.5vw, 1.35rem);
-  line-height: 1.4;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--orange);
-  margin: 0 0 1.5rem;
-  align-self: start;
+.split.tidbits .rule,
+.tidbits-section .rule {
+  background: linear-gradient(90deg, var(--red), var(--yellow), var(--green), var(--blue));
 }
 
 .split.tidbits .subtitle,
@@ -162,165 +333,56 @@ h1 {
   margin: 0 0 1.5rem;
 }
 
-.rule {
-  width: 4rem;
-  height: 3px;
-  background: var(--orange);
-  margin: 0 0 2rem;
-  align-self: start;
+.tidbits-section .tidbits-section-mark {
+  font-size: clamp(2.75rem, 5.5vw, 4.75rem);
+  margin: 0 0 0.75rem;
 }
 
-.split.tidbits .rule,
-.tidbits-section .rule {
-  background: linear-gradient(90deg, var(--red), var(--yellow), var(--green), var(--blue));
+.morsels-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
 }
 
-.contact {
-  font-family: "Poppins", Helvetica, Arial, sans-serif;
-  font-weight: 400;
-  margin: 0;
-  font-size: 1rem;
-  line-height: 1.5;
-  color: var(--muted);
-  align-self: start;
+.morsel-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
 
-.contact a {
-  font-weight: 500;
-}
-
-a {
-  color: var(--orange);
-  text-decoration: none;
-}
-
-.split.tidbits a,
-.tidbits-section a {
-  color: var(--blue);
-}
-
-.scroll-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  color: var(--orange);
-  font-weight: 500;
-  width: fit-content;
-}
-
-.split.tidbits .scroll-link {
-  color: var(--blue);
-}
-
-.arrow-icon {
-  display: block;
-  transition: transform 0.2s ease;
-}
-
-.scroll-link:hover .arrow-down,
-.scroll-link:focus-visible .arrow-down {
-  transform: translateY(4px);
-}
-
-.email-link {
-  text-decoration: none;
-  border-bottom: 2px solid var(--orange);
-  padding-bottom: 0.1rem;
-  visibility: hidden;
-  transition: color 0.2s ease, border-color 0.2s ease;
-}
-
-.email-link.revealed {
-  visibility: visible;
-}
-
-.email-link:hover,
-.email-link:focus-visible {
-  color: var(--black);
-  border-color: var(--black);
-}
-
-/* Content Sections */
-.content-section {
+.morsel-thumb {
   width: 100%;
-  min-height: 100vh;
-  padding: 6rem 4.5rem;
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   display: flex;
   align-items: center;
-}
-
-.section-inner {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  min-width: 0;
-}
-
-.section-header {
-  margin-bottom: 3rem;
-}
-
-.eyebrow {
-  font-size: 0.85rem;
-  font-weight: 400;
-  letter-spacing: 0.16em;
+  justify-content: center;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  margin: 0 0 0.75rem;
-  color: var(--orange);
+  color: rgba(248, 248, 248, 0.55);
+  margin-bottom: 1rem;
 }
 
-.nathan-section {
-  border-left: 24px solid var(--orange);
+.morsel-card h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--white);
 }
 
-.nathan-section h2 {
-  margin: 0 0 1.25rem;
-  font-family: "Poppins", Helvetica, Arial, sans-serif;
-  font-weight: 200;
-  font-size: clamp(2.25rem, 4.5vw, 3.75rem);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  color: var(--black);
+.morsel-card p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: rgba(248, 248, 248, 0.72);
 }
 
-.nathan-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
-  gap: 3.5rem;
-  align-items: center;
-}
-
-.bio-col,
-.reel-col {
-  min-width: 0;
-}
-
-.blurb {
-  font-family: "Poppins", Helvetica, Arial, sans-serif;
-  font-weight: 300;
-  font-size: clamp(1.1rem, 2vw, 1.4rem);
-  color: var(--black);
-  max-width: 34rem;
-  line-height: 1.55;
-  margin: 0 0 1.5rem;
-}
-
-.body-copy {
-  font-size: 1rem;
-  line-height: 1.7;
-  color: var(--muted);
-  max-width: 34rem;
-  margin: 0 0 2rem;
-}
-
-.section-contact {
-  font-size: 1.05rem;
-  overflow-wrap: anywhere;
-}
-
-/* Responsive 16:9 Embeds */
+/* ==========================================================================
+   9. Video Embeds
+   ========================================================================== */
 .video-embed {
   position: relative;
   width: 100%;
@@ -366,50 +428,9 @@ a {
   margin-bottom: 3rem;
 }
 
-/* Tidbits Placeholder Grid */
-.morsels-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2rem;
-}
-
-.morsel-card {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.morsel-thumb {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: rgba(248, 248, 248, 0.55);
-  margin-bottom: 1rem;
-}
-
-.morsel-card h3 {
-  margin: 0 0 0.4rem;
-  font-size: 1.15rem;
-  font-weight: 600;
-  color: var(--white);
-}
-
-.morsel-card p {
-  margin: 0;
-  font-size: 0.95rem;
-  line-height: 1.5;
-  color: rgba(248, 248, 248, 0.72);
-}
-
-/* Tablet & Mobile */
+/* ==========================================================================
+   10. Responsive Breakpoints
+   ========================================================================== */
 @media (max-width: 960px) {
   .nathan-grid {
     grid-template-columns: 1fr;
@@ -446,6 +467,10 @@ a {
     margin-bottom: 2rem;
   }
 
+  .nathan-section {
+    border-left-width: 12px;
+  }
+
   .sizzler-embed {
     margin-bottom: 2rem;
   }
@@ -453,11 +478,5 @@ a {
   .morsels-grid {
     grid-template-columns: 1fr;
     gap: 2rem;
-  }
-}
-
-@media (max-width: 768px) {
-  .nathan-section {
-    border-left-width: 12px;
   }
 }
